@@ -47,11 +47,15 @@
   class AudioFX {
     constructor() { this.ctx = null; this.muted = false; }
     unlock() {
-      if (!this.ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) this.ctx = new AC();
+      try {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      } catch (_) {
+        this.ctx = null;
       }
-      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
     }
     tone(freq, dur = 0.14, type = 'triangle', gain = 0.15, glide = null) {
       if (!this.ctx || this.muted) return;
@@ -668,7 +672,7 @@
     });
   });
 
-  document.getElementById('playBtn').addEventListener('click', () => {
+  const startCampaign = () => {
     sfx.unlock();
     generateMap();
     titleScreen.classList.add('hidden');
@@ -676,6 +680,13 @@
     dock.classList.remove('hidden');
     mode = 'playing';
     syncHud();
+  };
+  document.getElementById('playBtn').addEventListener('click', startCampaign);
+  window.addEventListener('keydown', (e) => {
+    if ((e.code === 'Enter' || e.code === 'Space') && mode === 'title') {
+      e.preventDefault();
+      startCampaign();
+    }
   });
 
   document.getElementById('playAgainBtn').addEventListener('click', () => {
