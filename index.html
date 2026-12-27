@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>HEX BASTION — Tactical Island Strategy</title>
+  <meta name="description" content="A crisp turn-based hex-grid strategy game. Capture mines, leverage high ground, command four unit classes, and seize the rival Citadel." />
+  <meta name="theme-color" content="#132229" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="board"></canvas>
+
+  <!-- Top Strategy Bar -->
+  <header id="hud" class="hud hidden">
+    <div class="hud-group">
+      <div class="stat-pill gold-pill">
+        <span class="dot gold"></span>
+        <span id="goldVal">12</span>
+        <span id="incomeVal" class="income">+5</span>
+      </div>
+      <div class="stat-pill">
+        <span class="lbl">TURN</span>
+        <span id="turnVal">1</span>
+      </div>
+      <div id="turnBanner" class="turn-banner your-turn">YOUR TURN</div>
+    </div>
+
+    <div class="hud-group">
+      <div class="stat-pill citadel-pill" title="Citadel HP">
+        <span class="dot ally"></span><span id="allyHp">20</span>
+        <span class="vs">VS</span>
+        <span id="enemyHp">20</span><span class="dot enemy"></span>
+      </div>
+      <button id="muteBtn" class="icon-btn" type="button" title="Mute">♪</button>
+      <button id="newMapBtn" class="icon-btn" type="button" title="New Island">↻</button>
+    </div>
+  </header>
+
+  <!-- Bottom Recruitment / Action Dock -->
+  <footer id="dock" class="dock hidden">
+    <div id="unitShop" class="shop">
+      <button class="unit-btn" data-unit="vanguard" type="button">
+        <span class="u-name">Vanguard</span>
+        <span class="u-meta">4g · Tank</span>
+      </button>
+      <button class="unit-btn" data-unit="ranger" type="button">
+        <span class="u-name">Ranger</span>
+        <span class="u-meta">5g · Range 2</span>
+      </button>
+      <button class="unit-btn" data-unit="lancer" type="button">
+        <span class="u-name">Lancer</span>
+        <span class="u-meta">6g · Swift</span>
+      </button>
+      <button class="unit-btn" data-unit="bastion" type="button">
+        <span class="u-name">Bastion</span>
+        <span class="u-meta">8g · Siege</span>
+      </button>
+    </div>
+    <button id="endTurnBtn" class="end-turn-btn" type="button">END TURN</button>
+  </footer>
+
+  <!-- Hover / Selection Inspector Chip -->
+  <div id="inspector" class="inspector hidden"></div>
+
+  <!-- Title Overlay -->
+  <section id="titleScreen" class="overlay">
+    <div class="card">
+      <div class="eyebrow">TURN-BASED HEX STRATEGY</div>
+      <h1 class="title">HEX BASTION</h1>
+      <p class="desc">Command an island expedition. Capture Gold Mines, seize Hills for high-ground volleys, and topple the crimson Citadel before it claims yours.</p>
+      <div class="diff-row">
+        <button class="diff-btn" data-diff="easy" type="button">SKIRMISH</button>
+        <button class="diff-btn active" data-diff="normal" type="button">MARSHAL</button>
+        <button class="diff-btn" data-diff="hard" type="button">GRANDMASTER</button>
+      </div>
+      <button id="playBtn" class="primary-btn" type="button">BEGIN CAMPAIGN</button>
+      <div class="tips">Click friendly units to move/attack · Recruit next to your Citadel or Mines</div>
+    </div>
+  </section>
+
+  <!-- Victory / Defeat Overlay -->
+  <section id="endScreen" class="overlay hidden">
+    <div class="card">
+      <div id="endTag" class="eyebrow">CAMPAIGN COMPLETE</div>
+      <h2 id="endTitle" class="title small">VICTORY</h2>
+      <p id="endStats" class="desc"></p>
+      <div class="btn-row">
+        <button id="playAgainBtn" class="primary-btn" type="button">NEW ISLAND</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
